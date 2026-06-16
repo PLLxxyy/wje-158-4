@@ -129,3 +129,22 @@ export const statsApi = {
   repairTimeliness: () => request<any>('/stats/repair-timeliness'),
   inspectionCompletion: () => request<any>('/stats/inspection-completion')
 };
+
+// Users
+export const userApi = {
+  list: (role?: string) => {
+    const params = new URLSearchParams();
+    if (role) params.set('role', role);
+    const qs = params.toString();
+    return request<User[]>(`/users${qs ? '?' + qs : ''}`);
+  },
+  create: (data: { username: string; password: string; role: string; real_name: string }) =>
+    request<User>('/users', { method: 'POST', body: JSON.stringify(data) }),
+  update: (id: string, data: { real_name: string }) =>
+    request<User>(`/users/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  resetPassword: (id: string, password: string) =>
+    request<{ message: string }>(`/users/${id}/reset-password`, {
+      method: 'POST',
+      body: JSON.stringify({ password })
+    })
+};

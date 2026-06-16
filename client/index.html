@@ -358,6 +358,9 @@
     .badge-good { background: var(--success-light); color: var(--success); }
     .badge-damaged { background: var(--warning-light); color: var(--warning); }
     .badge-missing { background: var(--danger-light); color: var(--danger); }
+    .badge-inspector { background: var(--info-light); color: var(--info); }
+    .badge-repairer { background: var(--success-light); color: var(--success); }
+    .badge-admin { background: #fce4ec; color: #c2185b; }
 
     /* Table */
     .data-table {
@@ -582,12 +585,37 @@
     .modal {
       background: white;
       border-radius: var(--radius-lg);
-      padding: 28px;
       width: 500px;
       max-width: 90vw;
       max-height: 90vh;
       overflow-y: auto;
       box-shadow: var(--shadow-lg);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .modal-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--gray-500);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      line-height: 1;
+    }
+    .modal-close:hover { background: var(--gray-100); color: var(--gray-800); }
+    .modal-body {
+      padding: 20px 24px 24px;
     }
     .modal-title {
       font-size: 18px;

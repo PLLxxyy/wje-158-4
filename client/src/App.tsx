@@ -11,6 +11,7 @@ import InspectionCheck from './pages/InspectionCheck';
 import RepairOrderList from './pages/RepairOrderList';
 import RepairProcess from './pages/RepairProcess';
 import AdminDashboard from './pages/AdminDashboard';
+import UserManagement from './pages/UserManagement';
 
 interface AuthContextType {
   user: User | null;
@@ -77,6 +78,7 @@ export default function App() {
             <Route path="repairs" element={<RoleRoute roles={['repairer', 'admin']}><RepairOrderList /></RoleRoute>} />
             <Route path="repairs/:id" element={<RoleRoute roles={['repairer', 'admin']}><RepairProcess /></RoleRoute>} />
             <Route path="admin" element={<RoleRoute roles={['admin']}><AdminDashboard /></RoleRoute>} />
+            <Route path="users" element={<RoleRoute roles={['admin']}><UserManagement /></RoleRoute>} />
           </Route>
         </Routes>
       </BrowserRouter>

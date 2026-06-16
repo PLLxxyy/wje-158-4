@@ -7,6 +7,7 @@ import stationRoutes from './routes/stations';
 import inspectionRoutes from './routes/inspections';
 import repairRoutes from './routes/repairs';
 import statsRoutes from './routes/stats';
+import userRoutes from './routes/users';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3204;
@@ -26,6 +27,7 @@ app.use('/api/stations', stationRoutes);
 app.use('/api/inspections', inspectionRoutes);
 app.use('/api/repairs', repairRoutes);
 app.use('/api/stats', statsRoutes);
+app.use('/api/users', userRoutes);
 
 // Health check
 app.get('/api/health', (_req, res) => {

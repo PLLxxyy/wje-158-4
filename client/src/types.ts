@@ -3,6 +3,7 @@ export interface User {
   username: string;
   role: 'admin' | 'inspector' | 'repairer';
   real_name: string;
+  created_at?: string;
 }
 
 export interface Facility {

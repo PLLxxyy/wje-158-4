@@ -22,7 +22,8 @@ export default function Layout() {
     { to: '/', label: '站台列表' },
     { to: '/inspections', label: '巡检任务', roles: ['inspector'] },
     { to: '/repairs', label: '维修工单', roles: ['repairer', 'admin'] },
-    { to: '/admin', label: '统计后台', roles: ['admin'] }
+    { to: '/admin', label: '统计后台', roles: ['admin'] },
+    { to: '/users', label: '账号管理', roles: ['admin'] }
   ];
 
   return (
